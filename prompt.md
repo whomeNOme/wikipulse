@@ -9,7 +9,7 @@ Use a new directory. Confirm the active GitHub identity and write permissions. D
 ```bash
 target=mariyamsiddiquee45-eng/wikipulse
 source=whomeNOme/wikipulse
-release=5a6c3961447d84ec5e077505f5c2bafc939aef81
+release=06456592ea00aa496ac83a2aa0f270af39bb0822
 gh api user --jq .login
 gh repo view "$target" --json viewerPermission,defaultBranchRef,url
 gh repo clone "$target" wikipulse-integration
@@ -27,7 +27,7 @@ git diff --name-status "$base...$release"
 git switch -c integration/self-hosted-reader "$base"
 ```
 
-The pinned release includes the code, notebooks, documentation and operations changes, excluding this handoff. Inspect `git diff --stat "$release" improved/main` before proceeding. A later code fix needs separate review; do not blindly merge a moving branch. If the release is already an ancestor of `origin/main`, verify the existing integration instead of duplicating it. Stop if histories are unrelated, the pin is missing, or the default branch is no longer `main`.
+The pinned release includes the code, notebooks, documentation, operations changes and an earlier copy of this handoff. Use these current instructions; remove the obsolete `prompt.md` from the target in the target-specific documentation commit. Inspect `git diff --stat "$release" improved/main` before proceeding. A later code fix needs separate review; do not blindly merge a moving branch. If the release is already an ancestor of `origin/main`, verify the existing integration instead of duplicating it. Stop if histories are unrelated, the pin is missing, or the default branch is no longer `main`.
 
 ## 2. Preserve the work and the actual timeline
 
